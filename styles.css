@@ -1,0 +1,295 @@
+/* Helmut Newton — magazine editorial styles */
+
+:root {
+  --paper: #f6f3ec;
+  --ink: #161410;
+  --rule: #1a1a1a;
+  --muted: #5a5750;
+  --headline-tracking: -0.01em;
+  --body-tracking: 0.005em;
+  --label-tracking: 0.32em;
+  --script-tracking: 0;
+  --body-leading: 1.5;
+  --headline-leading: 0.95;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #d6d2c8;
+  color: var(--ink);
+  font-family: "Cormorant Garamond", "Libre Caslon Text", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  padding: 24px;
+  min-height: 100vh;
+  background: #d6d2c8;
+}
+
+.page {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--paper);
+  padding: 32px 40px;
+  box-shadow: 0 4px 30px rgba(0,0,0,.10);
+  /* a faint paper texture */
+  background-image:
+    radial-gradient(rgba(0,0,0,.012) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+/* ─── Block chrome ─── */
+.block {
+  cursor: grab;
+  outline: 1px dashed transparent;
+  outline-offset: 4px;
+  transition: outline-color .15s;
+}
+.block:hover {
+  outline-color: rgba(0,0,0,.18);
+}
+.block:active { cursor: grabbing; }
+
+.block-id {
+  position: absolute;
+  top: -16px;
+  left: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 9px;
+  color: rgba(0,0,0,.35);
+  letter-spacing: .04em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.block:hover .block-id { opacity: 1; }
+
+.block-handle-resize {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 28px;
+  cursor: ew-resize;
+  background: transparent;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.block-handle-resize::after {
+  content: "";
+  position: absolute;
+  inset: 4px 4px;
+  background: rgba(0,0,0,.45);
+  border-radius: 2px;
+}
+.block:hover .block-handle-resize { opacity: 1; }
+
+/* ─── Column guides overlay ─── */
+.guide-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(180, 80, 80, 0.06);
+  border-left: 1px dashed rgba(180, 80, 80, .35);
+  border-right: 1px dashed rgba(180, 80, 80, .35);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Top nav ─── */
+.topnav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "Libre Caslon Text", "Cormorant Garamond", serif;
+  font-size: 10px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #1a1a1a;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 6px;
+}
+.topnav em {
+  text-transform: none;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  font-size: 11px;
+  color: #444;
+}
+
+/* ─── Headlines ─── */
+.hd {
+  font-family: "Cormorant SC", "Cormorant Garamond", serif;
+  font-weight: 700;
+  letter-spacing: var(--headline-tracking);
+  line-height: var(--headline-leading);
+}
+.hd-xl {
+  font-size: 108px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.script {
+  font-family: "Pinyon Script", "Italianno", cursive;
+  font-weight: 400;
+  letter-spacing: var(--script-tracking);
+}
+.script-xl {
+  font-size: 96px;
+  line-height: 0.85;
+  color: #111;
+}
+
+.eyes-img {
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+.badge {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #333;
+  border-top: 1px solid #333;
+  padding-top: 6px;
+  width: 110px;
+}
+
+/* ─── Lede ─── */
+.lede {
+  margin: 0;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 12.5px;
+  line-height: 1.65;
+  letter-spacing: var(--body-tracking);
+  color: #1a1810;
+}
+.lede strong { font-weight: 600; }
+
+/* ─── Pull quotes ─── */
+.pull {
+  margin: 0;
+  font-family: "Cormorant SC", "Cormorant Garamond", serif;
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1.02;
+  letter-spacing: var(--headline-tracking);
+  text-align: left;
+}
+.pull .script {
+  font-family: "Pinyon Script", cursive;
+  font-weight: 400;
+  font-size: 76px;
+  line-height: 0;
+  vertical-align: -2px;
+  margin: 0 4px;
+}
+.pull-right { text-align: right; }
+
+/* ─── Body ─── */
+.body {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", "Libre Caslon Text", Georgia, serif;
+  font-size: 13px;
+  line-height: var(--body-leading);
+  letter-spacing: var(--body-tracking);
+  color: #1d1a13;
+  text-align: justify;
+  hyphens: auto;
+}
+.body.sm { font-size: 11.5px; line-height: 1.5; }
+.body em { font-style: italic; }
+
+.cap {
+  margin-top: 6px;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #5a5750;
+  letter-spacing: 0.01em;
+}
+
+.meta {
+  margin: 6px 0 0;
+  font-family: "Libre Caslon Text", serif;
+  font-style: italic;
+  font-size: 10px;
+  color: #5a5750;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Section labels ─── */
+.label {
+  font-family: "Libre Caslon Text", "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 4px;
+}
+
+/* ─── Collaborations list ─── */
+.collab-list {
+  text-align: center;
+  font-family: "Cormorant SC", "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.16;
+  letter-spacing: 0.03em;
+}
+.collab-list .swash {
+  font-family: "Pinyon Script", cursive;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 0;
+  vertical-align: -2px;
+  margin: 0 1px;
+}
+
+/* ─── Exhibitions ─── */
+.exh-h {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  margin: 0 0 6px;
+  letter-spacing: 0.005em;
+}
+
+/* ─── Generic image ─── */
+.img {
+  width: 100%;
+  background-color: #cdc7bd;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* ─── Footer ─── */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Libre Caslon Text", serif;
+  font-size: 9.5px;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: #5a5750;
+  border-top: 1px solid #ccc7bd;
+  padding-top: 10px;
+}
